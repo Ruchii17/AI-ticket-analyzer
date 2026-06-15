@@ -10,7 +10,7 @@ Uses OpenAI with:
 import json
 import logging
 from openai import AsyncOpenAI
-from openai.lib._parsing import type_to_response_format_param
+# from openai.lib._parsing import type_to_response_format_param
 
 from app.config import settings
 from app.models import TicketAnalysis

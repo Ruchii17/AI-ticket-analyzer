@@ -1,56 +1,57 @@
 # AI Usage Documentation
 
-This project was built with AI assistance. This document is a transparent record
-of which tools were used, how, and what was reviewed and validated manually.
+This project was developed with the help of AI tools. AI was mainly used to speed up development, generate boilerplate code, and explore implementation ideas. All code was reviewed, tested, and modified where necessary before being included in the final solution.
 
 ---
 
 ## AI Tools Used
 
-- **Claude (Anthropic)** — primary tool used throughout the project
+- Claude (Anthropic)
+- ChatGPT
 
 ---
 
-## How They Were Used
+## How AI Was Used
 
-| Area | What AI helped with |
-|---|---|
-| **Project scaffold** | Initial FastAPI app structure, folder layout, and `__init__.py` wiring |
-| **Pydantic models** | Drafting `TicketRequest`, `TicketAnalysis`, and enum types for category and priority |
-| **OpenAI integration** | Boilerplate for `client.beta.chat.completions.parse()` and the tool calling fallback pattern |
-| **System prompt** | First draft of the ticket analysis prompt with priority level definitions |
-| **Dockerfile** | Multi-stage build structure, non-root user setup, and healthcheck command |
-| **docker-compose.yml** | Service definition and environment variable wiring |
-| **Test suite** | Initial test cases and mock fixture structure using `unittest.mock` |
-| **README** | Documentation structure, API reference tables, and quickstart commands |
-| **architecture.md** | Architecture diagram (ASCII) and decision table structure |
+| Area | Usage |
+|--------|--------|
+| Project setup | Generated the initial FastAPI project structure and folder layout |
+| Data models | Helped create Pydantic request and response models |
+| OpenAI integration | Suggested API integration patterns and response parsing approaches |
+| Prompt design | Helped draft and refine the ticket analysis prompt |
+| Docker | Assisted with Dockerfile creation and container setup |
+| Testing | Suggested test cases and mocking approaches |
+| Documentation | Helped draft README, architecture documentation, and usage instructions |
 
 ---
 
-## What Was Reviewed and Validated Manually
+## What I Reviewed Manually
 
-Everything AI produced was read, understood, and in several cases corrected before being committed.
+Although AI helped generate parts of the code, I manually reviewed and validated the following:
 
-**Prompt logic (`analyzer.py`)**
-The system prompt defines how the model assigns priority levels — Critical vs High vs Medium vs Low. This was reviewed carefully because it directly affects the quality of every response. The definitions were refined to be concrete and unambiguous (e.g. "financial impact" → High, "complete outage" → Critical) rather than vague.
+- Prompt logic and ticket classification behavior
+- API request and response flow
+- Error handling and HTTP status codes
+- OpenAI integration
+- Docker configuration
+- Test cases and expected outputs
+- Project structure and architecture decisions
 
-**Dual-path fallback design**
-The decision to have structured outputs as primary and tool calling as fallback — rather than the other way around — was a deliberate architectural choice made manually. AI generated both implementations; the ordering and error handling logic was reasoned through and written by hand.
+I also ran the application locally and verified that the API, OpenAI integration, and Docker setup worked as expected.
 
-**Test mocking strategy**
-The initial test fixture used `patch("app.main.analyzer")` which failed because the lifespan handler instantiates a real `TicketAnalyzer` before the patch takes effect. This was diagnosed and fixed manually by patching `TicketAnalyzer` at the class level instead (`patch("app.main.TicketAnalyzer", return_value=mock_inst)`).
+---
 
-**Error handling and HTTP status codes**
-The choice of 502 (Bad Gateway) for upstream OpenAI failures, 422 for validation errors, and 503 for analyzer not ready were manually decided — the AI defaulted to 500 for everything.
+## Manual Testing Performed
 
-**Docker security**
-The non-root user (`useradd -m appuser`) and multi-stage build boundary were reviewed to confirm the runtime image doesn't carry build tools into production.
-
-**Git commit structure**
-Each commit message and the order of commits was chosen manually to tell a coherent story of how the project was built, matching the convention requested.
+- Tested valid ticket analysis requests
+- Tested empty and invalid request payloads
+- Verified response validation
+- Verified OpenAI API error handling
+- Verified Docker container startup and execution
+- Verified FastAPI Swagger documentation
 
 ---
 
 ## Takeaway
 
-AI was used to accelerate boilerplate and surface options faster. Every design decision, the architecture rationale, error handling logic, and test debugging were done with genuine understanding — not copied blindly.
+AI was used as a development assistant to speed up repetitive tasks and generate implementation ideas. Final design decisions, validation, testing, debugging, and project organization were reviewed and completed manually to ensure the solution behaved as intended.
