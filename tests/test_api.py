@@ -27,9 +27,10 @@ MOCK_ANALYSIS = TicketAnalysis(
 
 @pytest.fixture
 def client():
-    """TestClient with mocked analyzer."""
-    with patch("app.main.analyzer") as mock_analyzer:
-        mock_analyzer.analyze = AsyncMock(return_value=MOCK_ANALYSIS)
+    """TestClient with TicketAnalyzer fully mocked out."""
+    mock_inst = MagicMock()
+    mock_inst.analyze = AsyncMock(return_value=MOCK_ANALYSIS)
+    with patch("app.main.TicketAnalyzer", return_value=mock_inst):
         with TestClient(app) as c:
             yield c
 
